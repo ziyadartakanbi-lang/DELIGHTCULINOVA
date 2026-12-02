@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#211613">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Owner sign in | Delight Culinova</title>
+    <link rel="icon" href="assets/delight-culinova-logo.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/admin.js"></script>
+  </head>
+  <body class="admin-body">
+    <header class="admin-header">
+      <a class="admin-brand" href="/" aria-label="Delight Culinova home">
+        <img src="assets/delight-culinova-logo.jpeg" alt="">
+        <span>DELIGHT <strong>CULINOVA</strong><small>OWNER SPACE</small></span>
+      </a>
+      <a class="admin-back-link" href="/">Back to website <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="admin-page">
+      <p class="eyebrow">Delight Culinova Limited</p>
+      <h1>Owner's kitchen</h1>
+      <p class="admin-lead">Sign in to add and update the products and packages shown on your website.</p>
+
+      <p class="admin-config-note" id="config-warning" role="alert" hidden>
+        Backend setup is not complete. Follow the Supabase setup guide in README.md, then add your project URL and public anon key to a local <code>.env</code> file. Never put a service-role key in the website.
+      </p>
+
+      <section class="admin-panel" id="sign-in-panel" aria-labelledby="sign-in-title">
+        <h2 id="sign-in-title">Owner sign in</h2>
+        <p>Access is limited to invited store owners. There is no public sign-up.</p>
+        <form id="login-form" class="admin-form">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-gold" id="login-submit" type="submit">Sign in</button>
+        </form>
+        <button class="admin-text-button" id="forgot-password" type="button">Forgot your password?</button>
+        <p class="admin-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="admin-panel" id="password-reset-panel" aria-labelledby="password-reset-title" hidden>
+        <h2 id="password-reset-title">Choose a new password</h2>
+        <form id="password-reset-form" class="admin-form">
+          <label for="new-password">New password</label>
+          <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" required>
+          <label for="confirm-password">Confirm new password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required>
+          <button class="button button-gold" type="submit">Update password</button>
+        </form>
+        <p class="admin-message" id="reset-message" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="admin-dashboard" id="owner-dashboard" aria-labelledby="dashboard-title" hidden>
+        <div class="admin-dashboard-heading">
+          <div>
+            <p class="eyebrow">Signed in as <span id="owner-email"></span></p>
+            <h2 id="dashboard-title">Your products</h2>
+          </div>
+          <button class="admin-secondary-button" id="sign-out" type="button">Sign out</button>
+        </div>
+
+        <div class="admin-dashboard-grid">
+          <section class="admin-panel product-editor-panel" aria-labelledby="product-editor-title">
+            <h3 id="product-editor-title">Add a product or package</h3>
+            <form id="product-form" class="admin-form">
+              <input id="product-id" type="hidden">
+              <input id="existing-image-path" type="hidden">
+              <label for="product-name">Name</label>
+              <input id="product-name" name="name" type="text" maxlength="120" required>
+              <label for="product-category">Category <span>(optional)</span></label>
+              <input id="product-category" name="category" type="text" maxlength="80" placeholder="Add a category">
+              <label for="product-description">Description <span>(optional)</span></label>
+              <textarea id="product-description" name="description" rows="4" maxlength="1200"></textarea>
+              <label for="product-price">Price in NGN <span>(optional)</span></label>
+              <input id="product-price" name="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Leave blank if price is by enquiry">
+              <label for="product-image">Product photo <span>(optional, max 5 MB)</span></label>
+              <input id="product-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+              <p class="admin-field-note">Use a JPG, PNG or WebP photo.</p>
+              <label class="admin-checkbox" for="product-available">
+                <input id="product-available" name="available" type="checkbox" checked>
+                Show as currently available
+              </label>
+              <div class="admin-form-actions">
+                <button class="button button-gold" id="save-product" type="submit">Add product</button>
+                <button class="admin-secondary-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+              </div>
+              <p class="admin-message" id="product-form-message" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
+
+          <section class="admin-panel catalogue-panel" aria-labelledby="catalogue-title">
+            <h3 id="catalogue-title">Current catalogue</h3>
+            <p class="admin-field-note">Unavailable products stay in your dashboard but are hidden from customers.</p>
+            <div class="admin-product-list" id="admin-product-list" aria-live="polite">
+              <p class="admin-message">Loading products…</p>
+            </div>
+            <p class="admin-message" id="dashboard-message" role="status" aria-live="polite" hidden></p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="admin-footer">Product information is stored securely in your configured Supabase project.</footer>
+  </body>
+</html>
