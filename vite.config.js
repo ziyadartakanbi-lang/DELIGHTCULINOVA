@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/DELIGHTCULINOVA/",
+  base: "/",
   build: {
     rollupOptions: {
       input: {
